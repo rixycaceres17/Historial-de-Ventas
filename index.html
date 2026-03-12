@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inversiones CABA - Plataforma de Ventas</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <h1>Inversiones CABA</h1>
+</header>
+
+<section class="menu-principal">
+    <button onclick="mostrarSeccion('inventario')">Ingresar al Negocio</button>
+    <button onclick="mostrarSeccion('ventas')">Historial del Día / Ventas</button>
+</section>
+
+<main>
+
+    <section id="inventario" class="oculto">
+        <h2>Inventario del Negocio</h2>
+        <form id="productoForm">
+            <input type="text" id="nombreProducto" placeholder="Nombre del producto" required>
+            <input type="number" id="precioProducto" placeholder="Precio unitario" min="0" step="0.01" required>
+            <button type="submit">Agregar Producto</button>
+        </form>
+        <table id="tablaProductos">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <section id="ventas" class="oculto">
+        <h2>Registro de Ventas</h2>
+        <form id="ventaForm">
+            <input list="productosLista" id="nombreVenta" placeholder="Nombre del producto" required>
+            <datalist id="productosLista"></datalist>
+            <input type="number" id="precioVenta" placeholder="Precio unitario" min="0" step="0.01" readonly>
+            <input type="number" id="cantidadVenta" placeholder="Cantidad" min="1" required>
+            <input type="number" id="totalVenta" placeholder="Total" readonly>
+            <button type="submit">Agregar Venta</button>
+        </form>
+
+        <table id="tablaVentas">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio Unitario</th>
+                    <th>Cantidad</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <h3>Total del Día: <span id="totalDia">0.00</span> Lps</h3>
+        <button id="verHistorial">Ver Historial del Día</button>
+
+        <section class="historial" id="historial" style="display:none;">
+            <h2>Historial de Hoy (<span id="fechaHoy"></span>)</h2>
+            <ul id="listaHistorial"></ul>
+            <button onclick="cerrarHistorial()">Cerrar Historial</button>
+        </section>
+    </section>
+</main>
+
+<script src="js/script.js"></script>
+</body>
+</html>
